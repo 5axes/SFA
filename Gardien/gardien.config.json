@@ -1,0 +1,8 @@
+{
+  "sfaCl": "..\\Compilation\\bin\\sfa-cl.exe",
+  "p21read": "C:\\Users\\lalliard\\Documents\\30_Devel\\stepcode\\build-ap242\\Release\\bin\\p21read_sdai_ap242.exe",
+  "roseSchemas": "C:\\Program Files (x86)\\IFCsvrR300\\dll",
+  "delaiSecondes": 120,
+  "dossierRapports": "%LOCALAPPDATA%\\GardienSTEP\\Rapports",
+  "dossierTravail": "%TEMP%\\GS"
+}

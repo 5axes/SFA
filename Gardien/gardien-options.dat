@@ -1,0 +1,76 @@
+# Fichier d'options de SFA pour le gardien de la conformité des STEP (Cetim, 26/11/2026)
+# Passé à sfa-cl.exe en dernier argument (« sfa-cl.exe copie.stp csv noopen gardien-options.dat ») : il remplace le
+# fichier d'options de l'interface (Documents\STEP-File-Analyzer-options.dat), qui n'est ni lu ni modifié. SFA ne
+# réécrit pas un fichier d'options en ligne de commande (saveState ne fait rien sans interface).
+# Choix : rapports CAx-IF (PMI sémantiques, PMI graphiques, propriétés de validation), sortie CSV, aucun visualiseur
+# (il charge x3dom depuis Internet et n'est pas pris en charge par le sfa-cl.exe recompilé), aucune ouverture de
+# fichier, journal -sfa.log écrit à côté de la copie du STEP (writeDirType 0 : le gardien travaille sur une copie).
+
+# Rapports d'analyse CAx-IF
+set opt(PMISEM) 1
+set opt(PMISEMRND) 0
+set opt(PMIGRF) 1
+set opt(valProp) 1
+set opt(PMIUUID) 1
+set opt(SHOWALLPMI) 0
+set opt(INVERSE) 0
+set opt(checkEntities) 0
+set opt(syntaxChecker) 0
+
+# Types d'entité traités (comme l'interface par défaut : ceux dont dépendent les rapports PMI et de validation)
+set opt(stepCOMM) 1
+set opt(stepPRES) 1
+set opt(stepMEAS) 1
+set opt(stepREPR) 1
+set opt(stepSHAP) 1
+set opt(stepTOLR) 1
+set opt(stepAP242) 0
+set opt(stepCOMP) 0
+set opt(stepCPNT) 0
+set opt(stepFEAT) 0
+set opt(stepGEOM) 0
+set opt(stepHOLE) 0
+set opt(stepKINE) 0
+set opt(stepOTHR) 0
+set opt(stepQUAL) 0
+set opt(stepUSER) 0
+set opt(BOM) 0
+
+# Sorties : CSV, journal, rien d'ouvert
+set opt(xlFormat) CSV
+set opt(xlMaxRows) 1003
+set opt(xlNoRound) 0
+set opt(xlSort) 0
+set opt(xlUnicode) 0
+set opt(logFile) 1
+set opt(outputOpen) 0
+set opt(writeDirType) 0
+
+# Visualiseur désactivé
+set gen(View) 0
+set opt(viewPart) 0
+set opt(viewPMI) 0
+set opt(viewFEA) 0
+set opt(viewNoPMI) 0
+set opt(viewParallel) 0
+set opt(viewYAxisUp) 0
+set opt(partOnly) 0
+set opt(partEdges) 0
+set opt(partSketch) 0
+set opt(partSupp) 0
+set opt(partNormals) 0
+set opt(partCap) 0
+set opt(partQuality) 7
+set opt(brepAlt) 0
+set opt(tessPartOld) 0
+set opt(gpmiColor) 0
+set opt(x3dClipFlip) 0
+set opt(x3dSave) 0
+set opt(feaBounds) 0
+set opt(feaDisp) 0
+set opt(feaDispNoTail) 0
+set opt(feaLoads) 0
+set opt(feaLoadScale) 0
+
+# Version : égale à celle de SFA, pour que sfa-cl.tcl ne tente pas de mettre le fichier à jour
+set sfaVersion 5.54
