@@ -603,6 +603,11 @@ proc syntaxChecker {fileName {checkInSchema 0}} {
   lappend sfacl "sfa-cl.exe"
   set sfacl [join $sfacl "/"]
 
+# Modified 26 Nov 2026 (Cetim): sfa-cl.exe is found above from the path of the wrapped Tcl files, which only works
+# with the file layout of the NIST build.  In the command-line version the running program is sfa-cl.exe itself,
+# so use it when the computed path does not exist (user-built sfa-cl.exe).
+  if {![file exists $sfacl] && ![info exists buttons]} {set sfacl [info nameofexecutable]}
+
 # get syntax errors and warnings by running command-line version with stats option
   if {[file exists $sfacl]} {
     if {[info exists buttons]} {.tnb select .tnb.status}
@@ -669,7 +674,12 @@ proc syntaxChecker {fileName {checkInSchema 0}} {
           set unknownEnts [lrmdups $unknownEnts]
 
 # report and process unknown entities
-          if {$gen(Excel) && $checkInSchema && [llength $unknownEnts] > 0} {
+# Modified 26 Nov 2026 (Cetim): test $checkInSchema before $gen(Excel) in the three conditions below.  With the
+# command-line option 'syntax', syntaxChecker is called before genExcel and gen(Excel) does not exist yet, so the
+# Syntax Checker failed with "can't read gen(Excel)" as soon as an error or warning was found: the list of unknown
+# entity types and the -sfa-err.log file were not written.  gen(Excel) is only needed when checkInSchema is 1
+# (called from genExcel), and the Tcl && operator does not evaluate its right operand when the left one is false.
+          if {$checkInSchema && $gen(Excel) && [llength $unknownEnts] > 0} {
             outputMsg "\nGenerating Unknown Entity worksheets" blue
             if {[catch {
               reportUnknownEntities
@@ -684,7 +694,7 @@ proc syntaxChecker {fileName {checkInSchema 0}} {
             errorMsg [string range $str 0 end-1]
             outputMsg " "
           }
-        } elseif {$gen(Excel) && $checkInSchema} {
+        } elseif {$checkInSchema && $gen(Excel)} {
           outputMsg " "
           errorMsg "There are no unknown entity types to process.  Turn off the option on the More tab."
         }
@@ -705,7 +715,7 @@ proc syntaxChecker {fileName {checkInSchema 0}} {
 # no errors
       } elseif {!$checkInSchema} {
         outputMsg " No syntax errors or warnings" green
-      } elseif {$gen(Excel) && $checkInSchema && !$unknown} {
+      } elseif {$checkInSchema && $gen(Excel) && !$unknown} {
         outputMsg " "
         errorMsg "There are no unknown entity types to process.  Turn off the option on the More tab."
       }

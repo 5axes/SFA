@@ -13,7 +13,16 @@ set auto_path [linsert $auto_path 0 $wdir]
 #-------------------------------------------------------------------------------
 # start
 set progtime 0
-foreach fname [glob -nocomplain -directory $wdir *.tcl] {
+# Modified 26 Nov 2026 (Cetim): in an executable wrapped with freewrap 6.51, 'glob -directory' returns the wrapped
+# file names with their first two characters removed (main.tcl -> in.tcl) when the files are no longer on disk, and
+# 'file mtime' then fails with "could not read ... no such file or directory".  zvfs::list, provided by freewrap,
+# returns the correct names.  Outside freewrap (zvfs::list does not exist), glob is used as before.
+if {[info commands ::zvfs::list] != ""} {
+  set tclFiles [::zvfs::list [file join $wdir *.tcl]]
+} else {
+  set tclFiles [glob -nocomplain -directory $wdir *.tcl]
+}
+foreach fname $tclFiles {
   set mtime [file mtime $fname]
   if {$mtime > $progtime} {set progtime $mtime}
 }

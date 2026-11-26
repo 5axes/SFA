@@ -14,7 +14,19 @@ proc nistReadExpectedPMI {{epmiFile ""}} {
         set fn [file join $wdir SFA-NIST-files.zip]
         if {[file exists $fn]} {
           file copy -force [file join $wdir $fn] $mytemp
-          vfs::zip::Mount [file join $mytemp $fn] NIST
+# Modified 26 Nov 2026 (Cetim): mount the copy in mytemp.  fn is an absolute path, so [file join $mytemp $fn]
+# returned fn itself (with the drive letter of mytemp added), not the copy; in a user-built sfa-cl.exe that path
+# does not exist and the expected PMI of the NIST models were not read.
+# Modified 26 Nov 2026 (Cetim): without the vfs::zip package, use the zip file system built into freewrap (zvfs).
+# In a user-built sfa-cl.exe (freewrapTCLSH 6.51, Tcl 8.5.9), copying a file out of a vfs::zip mount crashes the
+# program, so vfs::zip is not wrapped there.  zvfs needs the file sizes in the local headers of the zip file (no
+# data descriptors): the build script repacks SFA-NIST-files.zip accordingly.  The NIST build, which loads
+# vfs::zip, is unchanged.
+          if {[info commands vfs::zip::Mount] != ""} {
+            vfs::zip::Mount [file join $mytemp [file tail $fn]] NIST
+          } elseif {[info commands ::zvfs::mount] != ""} {
+            ::zvfs::mount [file join $mytemp [file tail $fn]] [file normalize NIST]
+          }
         }
       }
 
